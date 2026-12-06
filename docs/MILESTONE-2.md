@@ -21,3 +21,20 @@
 No certified state-of-health calculation is performed; reported values and raw measurements remain provenance-bearing observations. No BMS/OCPP/vehicle telemetry, external identity provider, object storage, recycler network, regulatory certification or verified compliance passport integration is included. Evidence files are not uploaded; service records store metadata only.
 
 Set a high-entropy AUTH_TOKEN_SECRET in the deployment environment; the development fallback is not suitable for production. Before production, add HTTPS, rate limiting, email verification, password reset, refresh-token reuse-family detection, membership administration, stronger audit immutability controls and private object storage.
+
+
+# Milestone 3 — Health & warranty intelligence
+
+## Delivered capabilities
+- Tenant-scoped portfolio analytics combining battery registry, provenance-bearing health observations and service records.
+- Per-battery latest reported state-of-health observation, difference between the two latest reported observations, latest recorded cycle count and observation recency.
+- Warranty expiry status derived from recorded service-record expiry dates: active, expiring within 30 days, expired or unknown.
+- Open service-case counts and battery lifecycle-state breakdown.
+- Filterable, paginated portfolio endpoint and per-battery time-series endpoint for source-reported SOH, cycle count, temperature, voltage, capacity and resistance.
+
+## API
+- `GET /api/v1/analytics/portfolio?page=&limit=&status=` — tenant-scoped summary and battery intelligence rows.
+- `GET /api/v1/analytics/batteries/:id/health-trend?metric=&from=&to=` — provenance-preserving observation series, up to 730 days.
+
+## Interpretation and boundaries
+SOH values and changes are source-reported only. The displayed change is a difference between the two latest reported values; it is not a modelled degradation estimate, certified battery-health calculation or safety decision. Temperature, voltage, capacity and resistance are returned as recorded without manufacturer-specific thresholds or diagnosis. Warranty status is derived from dates present in service records and is not a legal warranty determination. No external BMS or telemetry integration is introduced.
