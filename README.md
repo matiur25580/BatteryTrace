@@ -65,3 +65,8 @@ The 12 dashboard concepts below are arranged in a **single vertical column**. Al
 10. **Material recovery records** — A concept view showing the workflow context, operational signals and review priorities for material recovery records.
 11. **Partner handoff tracking** — A concept view showing the workflow context, operational signals and review priorities for partner handoff tracking.
 12. **Lifecycle audit explorer** — A concept view showing the workflow context, operational signals and review priorities for lifecycle audit explorer.
+
+
+## API and security references
+- [Current API reference](docs/API.md) — implemented routes, role guards, tenant boundaries and integration limitations.
+- [Security test matrix](docs/security-test-matrix.md) — existing automated evidence and prioritized tenant-isolation/RBAC gaps.
