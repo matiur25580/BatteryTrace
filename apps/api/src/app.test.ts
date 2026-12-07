@@ -44,14 +44,14 @@ describe("HTTP authentication boundary", () => {
       : method === "POST" ? await agent.post(path).send({})
       : await agent.patch(path).send({});
     expect(response.status).toBe(401);
-    expect(response.body.error.code).toBe("UNAUTHORIZED");
+    expect(response.body.error.code).toBe("UNAUTHENTICATED");
   });
 
   it("rejects malformed bearer tokens before protected handlers", async () => {
     const response = await request(app).get("/api/v1/batteries")
       .set("Authorization", "Bearer malformed-token");
     expect(response.status).toBe(401);
-    expect(response.body.error.code).toBe("UNAUTHORIZED");
+    expect(response.body.error.code).toBe("UNAUTHENTICATED");
   });
 
   it("serves liveness without database access", async () => {
