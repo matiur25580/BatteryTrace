@@ -1,2 +1,2 @@
 process.env.NODE_ENV = "test";
-process.env.MONGODB_URI ??= "mongodb://127.0.0.1:27017/batterytrace_test";
+process.env.AUTH_TOKEN_SECRET ??= "batterytrace-integration-test-secret-at-least-32-characters";
