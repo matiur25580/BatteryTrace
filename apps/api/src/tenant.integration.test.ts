@@ -30,7 +30,7 @@ integration("BatteryTrace authenticated tenant and session boundaries", () => {
     });
     expect(response.status).toBe(201);
     return response.body as {
-      user: { id: string; email: string };
+      user: { id: string; email: string; organizationId: string };
       organization: { id: string };
       accessToken: string;
       refreshToken: string;
@@ -151,14 +151,17 @@ integration("BatteryTrace authenticated tenant and session boundaries", () => {
       .get("/api/v1/audit-events")
       .set("Authorization", `Bearer ${tenantB.accessToken}`);
     expect(auditForB.status).toBe(200);
-    expect(auditForB.body.items).toHaveLength(0);
+    expect(auditForB.body.items.length).toBeGreaterThan(0);
+    expect(auditForB.body.items.every((item: { organization: string }) =>
+      item.organization === tenantB.user.organizationId,
+    )).toBe(true);
 
     const auditForA = await request(app)
       .get("/api/v1/audit-events")
       .set("Authorization", `Bearer ${tenantA.accessToken}`);
     expect(auditForA.status).toBe(200);
     expect(auditForA.body.items.every((item: { organization: string }) =>
-      item.organization === tenantA.organization.id,
+      item.organization === tenantA.user.organizationId,
     )).toBe(true);
   });
 
