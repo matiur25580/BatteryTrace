@@ -12,7 +12,9 @@ This matrix separates current automated evidence from the remaining security ass
 | End-of-life lifecycle | Unit tests for allowed forward transitions | Does not cover concurrent multi-document state changes |
 | HTTP authentication | Parameterized Supertest missing-token checks across 20 protected route/method combinations | Establishes 401 boundary only; no authenticated role/tenant assertions |
 | HTTP foundation | Liveness, readiness response shape and stable 404 envelope | Readiness checks MongoDB state, not recovery behavior |
-| CI | Typecheck, test, production dependency audit and build workflow | Evidence applies only to the exact checked revision |
+| Authenticated tenant integration | MongoDB-backed two-tenant tests cover battery registry, lifecycle, observation, service, end-of-life case and audit isolation; foreign object IDs return not-found | Additional route-by-route assurance and concurrent workflow tests remain necessary |
+| Membership and session lifecycle | Current database role is reloaded for each request; membership removal invalidates an existing access token; concurrent refresh rotation permits only one claimant, replay and logout revocation are tested | Does not replace an independent session-security review or distributed load/race testing |
+| CI | Typecheck, MongoDB-backed tests, production dependency audit and build workflow | Evidence applies only to the exact checked revision |
 
 ## Protected route matrix
 
@@ -35,7 +37,7 @@ Public routes intentionally excluded: liveness/readiness and registration/login/
 - Exercise object-ID substitution on every nested battery and end-of-life case route; verify foreign-tenant identifiers cannot reveal resource existence.
 - Build an authenticated role matrix for owner, admin, operator and any other supported roles across all mutations and reads. Verify role claims are derived from current membership and membership revocation takes effect as intended.
 - Test attempts to inject/override organization, actor, role and membership fields through body, query, headers and path.
-- Exercise registration/login/refresh/logout end-to-end, including expired token, replay of a rotated refresh token, concurrent refresh requests, logout idempotency and membership removal.
+- Exercise registration/login/refresh/logout end-to-end, including expired token, replay of a rotated refresh token, concurrent refresh requests, logout idempotency and membership removal. The new suite covers concurrent refresh, replay, logout and membership removal; expiry and broader session-family behavior remain outstanding.
 - Test duplicate battery identifiers under concurrent creation and ensure unique-index races return consistent 409 responses.
 - Test atomicity across battery updates, lifecycle events, end-of-life decisions, handoff, closeout and audit writes; verify a failed later write cannot leave partially committed business state.
 - Test concurrent case decision/handoff/closeout requests and ensure conditional state transitions prevent duplicate or out-of-order processing.
